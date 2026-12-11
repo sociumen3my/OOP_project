@@ -1,18 +1,22 @@
 #include <iostream>
 #include "order.h"
 #include "courier.h"
+#include "delivery_service.h"
 
 int main()
 {
     std::cout << "=== Delivery Order Management System ===" << std::endl;
 
-    Order order(1, "Lenina 15", 2.5);                   // создадим заказ для примера
-    order.print();
+    DeliveryService service;                          // служба доставки
+    service.addOrder("Lenina 15", 2.5);
+    service.addOrder("Kirova 3", 1.0);
+    service.addCourier("Ivan");
+    service.addCourier("Petr");
 
-    Courier courier(1, "Ivan");                         // создадим курьера для примера
-    courier.print();
-    courier.takeOrder(order.getId());                   // курьер берёт заказ в работу
-    courier.print();
+    std::cout << "-- Orders --" << std::endl;
+    service.printOrders();
+    std::cout << "-- Couriers --" << std::endl;
+    service.printCouriers();
 
     return 0;
 }
